@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>EternalSMP — Twoja przygoda zaczyna się tutaj</title>
+<meta name="description" content="Dołącz do EternalSMP! Serwer Minecraft Java 1.21.11. Poznaj społeczność i rozpocznij swoją przygodę!">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #090611;
+  --panel: #151020;
+  --purple: #a855f7;
+  --light: #d8b4fe;
+  --white: #ffffff;
+  --muted: #aaa1ba;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 15%, #6420a52b, transparent 48%),
+    linear-gradient(#ffffff06 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+  background-size: auto, 45px 45px, 45px 45px;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #090611dd;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #a855f72b;
+}
+
+nav {
+  max-width: 1150px;
+  margin: auto;
+  padding: 19px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.logo span { color: var(--purple); }
+
+.links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.links a:hover { color: var(--light); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 690px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: #8b35e8;
+  filter: blur(180px);
+  opacity: .25;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.hero-content { max-width: 850px; }
+
+.tag {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid #a855f766;
+  background: #a855f718;
+  border-radius: 30px;
+  color: var(--light);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(42px, 9vw, 88px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 1.1;
+  text-shadow: 0 0 35px #a855f755;
+}
+
+h1 span {
+  color: var(--purple);
+  text-shadow: 0 0 35px #a855f7aa;
+}
+
+.subtitle {
+  max-width: 600px;
+  margin: 25px auto 35px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  padding: 16px 25px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: .25s;
+  border: 1px solid transparent;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px #a855f755;
+}
+
+.primary {
+  background: linear-gradient(120deg, #9333ea, #6d28d9);
+  color: white;
+}
+
+.secondary {
+  background: #ffffff09;
+  border-color: #ffffff30;
+  color: white;
+}
+
+.section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 90px 24px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading small {
+  color: var(--purple);
+  font-weight: 800;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.section-heading h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(25px, 5vw, 36px);
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  padding: 30px;
+  background: linear-gradient(145deg, #1b1429, #100c19);
+  border: 1px solid #a855f733;
+  border-radius: 15px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--purple);
+  box-shadow: 0 12px 40px #a855f71b;
+}
+
+.card-icon {
+  font-size: 34px;
+  margin-bottom: 22px;
+}
+
+.card h3 { margin-bottom: 12px; font-size: 18px; }
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.server-box {
+  background: linear-gradient(135deg, #24133d, #110b1e);
+  border: 1px solid #a855f766;
+  border-radius: 18px;
+  padding: 45px 25px;
+  text-align: center;
+  box-shadow: 0 0 60px #a855f718;
+}
+
+.server-box h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.server-box p { color: var(--muted); margin-bottom: 25px; }
+
+.ip {
+  max-width: 470px;
+  margin: auto;
+  padding: 17px;
+  background: #090611;
+  border: 1px solid #a855f777;
+  border-radius: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ip strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(12px, 3vw, 18px);
+  color: var(--light);
+}
+
+.ip button {
+  background: var(--purple);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 15px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.detail {
+  padding: 10px 16px;
+  border-radius: 7px;
+  background: #ffffff0b;
+  color: #d8c8ed;
+  font-size: 12px;
+  border: 1px solid #ffffff12;
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.social {
+  padding: 32px;
+  border-radius: 15px;
+  border: 1px solid #ffffff20;
+  background: #151020;
+  text-align: center;
+  transition: .3s;
+}
+
+.social:hover { transform: translateY(-5px); }
+
+.social .icon { font-size: 40px; margin-bottom: 15px; }
+
+.social h3 { margin-bottom: 10px; }
+
+.social p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.discord { border-color: #5865f255; }
+.youtube { border-color: #ff333355; }
+
+.faq {
+  max-width: 750px;
+  margin: auto;
+}
+
+details {
+  background: #151020;
+  border: 1px solid #a855f733;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+details p {
+  color: var(--muted);
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 1px solid #a855f72b;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong { color: var(--light); }
+
+@media(max-width: 750px) {
+  .links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: #100b19;
+    flex-direction: column;
+  }
+
+  .links.open { display: flex; }
+  .menu-btn { display: block; }
+  .cards { grid-template-columns: 1fr; }
+  .socials { grid-template-columns: 1fr; }
+  .hero { min-height: 590px; }
+  .section { padding: 65px 18px; }
+  .server-box { padding: 35px 15px; }
+  .ip { flex-direction: column; }
+  .ip button { width: 100%; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="#start">ETERNAL<span>SMP</span></a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Otwórz menu">☰</button>
+    <div class="links" id="menu">
+      <a href="#start">Strona główna</a>
+      <a href="#onas">O serwerze</a>
+      <a href="#dolacz">Jak dołączyć?</a>
+      <a href="#spolecznosc">Społeczność</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <div class="hero-content">
+    <div class="tag">✦ OFICJALNA STRONA SERWERA MINECRAFT ✦</div>
+    <h1>ETERNAL<span>SMP</span></h1>
+    <p class="subtitle">
+      Twoja przygoda. Twoja historia. Twój świat.
+      Dołącz do EternalSMP i rozpocznij niezapomnianą
+      przygodę razem z naszą społecznością!
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="https://discord.gg/pv57FDCe3" target="_blank" rel="noopener">
+        💬 DOŁĄCZ NA DISCORD
+      </a>
+      <a class="btn secondary" href="#dolacz">
+        ⚔ POZNAJ SERWER
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="onas">
+  <div class="section-heading">
+    <small>POZNAJ NAS</small>
+    <h2>Witaj w EternalSMP</h2>
+    <p>Świat możliwości czeka właśnie na Ciebie.</p>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <div class="card-icon">🌍</div>
+      <h3>Odkrywaj świat</h3>
+      <p>Wyrusz w przygodę, odkrywaj nowe miejsca i twórz własną historię w świecie Minecrafta.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">⚔️</div>
+      <h3>Rozwijaj się</h3>
+      <p>Buduj, zdobywaj zasoby i rozwijaj swoje możliwości. Każdy dzień to nowa szansa.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">👥</div>
+      <h3>Graj razem</h3>
+      <p>Poznaj innych graczy, nawiązuj znajomości i wspólnie twórzcie historię EternalSMP.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="dolacz">
+  <div class="server-box">
+    <h2>DOŁĄCZ DO GRY</h2>
+    <p>Nie czekaj! Skopiuj adres serwera i wskakuj do Minecrafta.</p>
+
+    <div class="ip">
+      <strong id="serverIP">eternalsmp.gmht.pl</strong>
+      <button onclick="copyIP()" id="copyButton">📋 KOPIUJ IP</button>
+    </div>
+
+    <div class="details">
+      <span class="detail">🎮 Minecraft Java Edition</span>
+      <span class="detail">⚙ Wersja 1.21.11</span>
+      <span class="detail">💜 EternalSMP</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="spolecznosc">
+  <div class="section-heading">
+    <small>BĄDŹ NA BIEŻĄCO</small>
+    <h2>Nasza społeczność</h2>
+    <p>Dołącz do nas i nie przegap żadnych nowości!</p>
+  </div>
+
+  <div class="socials">
+    <article class="social discord">
+      <div class="icon">💬</div>
+      <h3>Discord</h3>
+      <p>Dołącz do naszej społeczności, rozmawiaj z graczami i poznawaj aktualności.</p>
+      <a class="btn primary" href="https://discord.gg/pv57FDCe3" target="_blank" rel="noopener">
+        DOŁĄCZ NA DISCORD
+      </a>
+    </article>
+
+    <article class="social youtube">
+      <div class="icon">▶️</div>
+      <h3>YouTube</h3>
+      <p>Oglądaj materiały i śledź nowości związane z EternalSMP.</p>
+      <a class="btn primary" href="https://www.youtube.com/channel/UC4m23jNrQjBWSX9cSt4gmOw" target="_blank" rel="noopener">
+        ODWIEDŹ YOUTUBE
+      </a>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <small>MASZ PYTANIA?</small>
+    <h2>Najczęściej zadawane pytania</h2>
+  </div>
+
+  <div class="faq">
+    <details>
+      <summary>Jak dołączyć do EternalSMP?</summary>
+      <p>Uruchom Minecraft Java Edition, wybierz tryb Multiplayer, dodaj serwer i wpisz eternalsmp.gmht.pl.</p>
+    </details>
+
+    <details>
+      <summary>Na jakiej wersji działa serwer?</summary>
+      <p>Serwer jest przeznaczony dla Minecraft Java Edition w wersji 1.21.11.</p>
+    </details>
+
+    <details>
+      <summary>Gdzie znajdę społeczność serwera?</summary>
+      <p>Na naszym Discordzie: discord.gg/pv57FDCe3.</p>
+    </details>
+
+    <details>
+      <summary>Gdzie znajdę filmy z serwera?</summary>
+      <p>Na naszym kanale YouTube, do którego prowadzi przycisk na tej stronie.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">ETERNAL<span>SMP</span></div>
+  <p>Twoja przygoda zaczyna się tutaj.</p>
+  <p>© 2026 EternalSMP. Wszelkie prawa zastrzeżone.</p>
+  <p>Nieoficjalny projekt społecznościowy. Nie jest powiązany z Mojang ani Microsoft.</p>
+</footer>
+
+<script>
+function copyIP() {
+  const ip = "eternalsmp.gmht.pl";
+  const button = document.getElementById("copyButton");
+
+  function success() {
+    button.textContent = "✓ SKOPIOWANO!";
+    setTimeout(() => button.textContent = "📋 KOPIUJ IP", 2000);
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(ip).then(success).catch(() => fallbackCopy(ip, success));
+  } else {
+    fallbackCopy(ip, success);
+  }
+}
+
+function fallbackCopy(text, success) {
+  const input = document.createElement("textarea");
+  input.value = text;
+  input.style.position = "fixed";
+  input.style.opacity = "0";
+  document.body.appendChild(input);
+  input.select();
+
+  try {
+    if (document.execCommand("copy")) success();
+  } finally {
+    input.remove();
+  }
+}
+
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("open");
+}
+
+document.querySelectorAll(".links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("menu").classList.remove("open");
+  });
+});
+</script>
+
+</body>
+</html>
